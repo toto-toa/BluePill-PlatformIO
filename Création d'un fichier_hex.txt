@@ -1,0 +1,45 @@
+ Génération d'un fichier.hex à la compilation
+ ---------------------------------------------
+
+ -- marche à suivre... testée       Alain, 19.11.2026
+ ---------------------------------------------------------
+ 
+ Sur une carte STM32 Blue Pill (bluepill_f103c8), PlatformIO génère par défaut uniquement firmware.elf et firmware.bin. Pour obtenir firmware.hex dans .pio/build/bluepill_f103c8/, il faut ajouter un petit script Python exécuté automatiquement à la fin de la compilation.
+
+Étape 1 : Modifier platformio.ini
+
+Ajoutez la ligne extra_scripts dans la section [env:bluepill_f103c8] de votre fichier platformio.ini :
+ini
+[env:bluepill_f103c8]
+platform = ststm32
+board = bluepill_f103c8
+framework = arduino
+extra_scripts = post:generate_hex.py
+
+Étape 2 : Créer le script generate_hex.py
+
+Créez un nouveau fichier nommé generate_hex.py à la racine de votre projet (au même niveau que platformio.ini) et collez-y ce code :
+python
+Import("env")
+
+env.AddPostAction(
+    "$BUILD_DIR/${PROGNAME}.elf",
+    env.VerboseAction(
+        " ".join([
+            "$OBJCOPY",
+            "-O",
+            "ihex",
+            '"$BUILD_DIR/${PROGNAME}.elf"',
+            '"$BUILD_DIR/${PROGNAME}.hex"',
+        ]),
+        "Building $BUILD_DIR/${PROGNAME}.hex",
+    ),
+)
+
+
+Étape 3 : Compiler et récupérer le fichier
+
+• Lancez la compilation (Build via l'icône coche ✓ en bas de VS Code).
+• Ouvrez le dossier .pio/build/bluepill_f103c8/.
+• Votre fichier firmware.hex s'y trouve prêt à être utilisé
+  (par exemple pour Proteus ou STM32CubeProgrammer).
