@@ -8,7 +8,7 @@ pour le programmateur ST-Link et l'autre extrémité la prise USB-C.
 Il est intéressant d'avoir le port USB pour le debug si l'on travaille avec PlatformIO.
 
 MAIS ATTENTION: si vous utilisez la prise USB, le module sera alimenté en 5 Volts !
-Il ne faudra donc PAS connecter le 5 Volts du ST-Link dans ce cas !!!!
+Il ne faudra donc PAS connecter le 3.3 Volts du ST-Link dans ce cas !!!!
 
 Habitué à PlatformIO, je n'ai pas testé STM_CubeIDE, mais il est possible que l'USB fonctionne avec ce dernier. Toutefois, Windows 11 ne reconnaît pas l'USB de ces modules, peut-être considérés comme des Fakes. Par contre Ubuntu le détecte immédiatement et il fonctionne parfaitement.
 
