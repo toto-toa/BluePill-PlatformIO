@@ -8,10 +8,6 @@
 
 #include <Arduino.h>
 
-// **************************************************
-//  mais pas question de faire fonctionner cet USB !
-//  *************************************************
-
 // Sur la Blue Pill, la LED intégrée est câblée sur la broche PC13
 #define LED_PIN PC13
 
@@ -28,8 +24,6 @@ void setup() {
   // 3. Initialise le port Série USB (CDC)
   Serial.begin(115200);
   while (!Serial && millis() < 3000); // Attend max 3s que le moniteur série s'ouvre
-
-  // ********* mais l'USB ne FONCTIONNe PAS *************
 
   // je teste les ports série via un adaptateur FTDI 3 Volts
   Serial1.begin(115200);
@@ -51,7 +45,7 @@ void setup() {
 
 void loop() {
   digitalWrite(LED_PIN, LOW);  // Allume la LED (logique inversée sur Blue Pill)
-  Serial.println("LED ALLUMEE sur l'USB ----");
+  Serial.println("LED ALLUMEE sur l'USB ! MAIS sous LINUX only ----");
   Serial1.println("**** LED ALLUMEE sur le FTDI # 1, PA9");
   Serial2.println("**** LED ALLUMEE sur le FTDI # 2, PA2");
   Serial3.println("**** LED ALLUMEE sur le FTDI # 3, PB10");
