@@ -12,14 +12,19 @@
 #define LED_PIN PC13
 
 void setup() {
-  // 1. Désactive temporairement le pull-up USB sur PA12 (force le PC à voir une déconnexion)
-  	//USB: D+ = PA12, D- = PA11		!!! not working ?
-  pinMode(PA12, OUTPUT);
-  digitalWrite(PA12, LOW);
-  delay(50);
+/*
+//  1. et 2.  pas nécessaire sous Linux et inutile sous Windows !!!
 
-  // 2. Libère PA12 pour que le contrôleur USB reprenne la main
-  pinMode(PA12, INPUT);
+// 1. Désactive temporairement le pull-up USB sur PA12 (force le PC à voir une déconnexion)
+  
+    //USB: D+ = PA12, D- = PA11
+    pinMode(PA12, OUTPUT);
+    digitalWrite(PA12, LOW);
+    delay(50);
+
+    // 2. Libère PA12 pour que le contrôleur USB reprenne la main
+    pinMode(PA12, INPUT);
+*/
 
   // 3. Initialise le port Série USB (CDC)
   Serial.begin(115200);
